@@ -1,43 +1,20 @@
-import React, { Component } from "react";
+import React, { useState } from 'react'
 
-export class App extends Component {
-  constructor() {
-    super();
-    this.state = {
-      count: 0,
-    };
+function App() {
+  const [count, setCount] = useState(0);
+  const handleIncrement = () => {
+    setCount(count + 1)
   }
-
-  handleIncrement = () => {
-    this.setState((prevState) => ({
-      count: prevState.count + 1,
-    }));
-  };
-
-  handleDecrement = () => {
-    this.setState((prevState) => {
-      if (prevState.count > 0) {
-        return { count: prevState.count - 1 };
-      }
-      return null;
-    });
-  };
-
-  handleReset = () => {
-    this.setState({ count: 0 });
-  };
-
-  render() {
-
-    return (
-      <div>
-        <h1>State Variable : {this.state.count}</h1>
-        <button onClick={this.handleIncrement}>Increment</button>
-        <button onClick={this.handleDecrement}>Decrement</button>
-        <button onClick={this.handleReset}>Reset</button>
-      </div>
-    );
+  const handleDecrement = () => {
+    setCount(count - 1)
   }
+  return (
+    <div>
+      <h1>{count}</h1>
+      <button onClick={handleIncrement}>Increment</button>
+      <button onClick={handleDecrement}>Decrement</button>
+    </div>
+  )
 }
 
-export default App;
+export default App
