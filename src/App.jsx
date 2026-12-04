@@ -4,29 +4,37 @@ export class App extends Component {
   constructor() {
     super();
     this.state = {
-      count:0
-    }
+      count: 0,
+    };
   }
-  render() {
-    let count = 0;
 
-    let handleIncrement = () => {
-      count = count + 1;
-       this.state.count = this.state.count + 1
-       
-    };
-    let handleDecrement = () => {
-      count = count + 1;
-      this.setState((prevState) => ({
-      count: prevState.count - 1,
+  handleIncrement = () => {
+    this.setState((prevState) => ({
+      count: prevState.count + 1,
     }));
-    };
+  };
+
+  handleDecrement = () => {
+    this.setState((prevState) => {
+      if (prevState.count > 0) {
+        return { count: prevState.count - 1 };
+      }
+      return null;
+    });
+  };
+
+  handleReset = () => {
+    this.setState({ count: 0 });
+  };
+
+  render() {
+
     return (
       <div>
-        <h1>Normal Variable : {count}</h1>
         <h1>State Variable : {this.state.count}</h1>
-        <button onClick={handleIncrement}>Increment</button>
-        <button onClick={handleDecrement}>Decrement</button>
+        <button onClick={this.handleIncrement}>Increment</button>
+        <button onClick={this.handleDecrement}>Decrement</button>
+        <button onClick={this.handleReset}>Reset</button>
       </div>
     );
   }
