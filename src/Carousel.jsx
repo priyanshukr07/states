@@ -34,20 +34,23 @@ const Carousel = () => {
     return <p>No images to display.</p>;
   }
 
-  const currentImage = images[index];
-
   return (
     <div>
       <h1>Carousel</h1>
+      <div className="container">
+        <div
+          className="images"
+          style={{ transform: `translateX(-${index * 100}%)` }}
+        >
+          {images.map((image, idx) => (
+            <img key={idx} src={image.src} alt={image.alt} />
+          ))}
+        </div>
+      </div>
       <div>
         <button type="button" onClick={handlePrev}>
           Prev
         </button>
-        <img
-          src={currentImage.src}
-          alt={currentImage.alt}
-          style={{ width: "400px", height: "250px", objectFit: "cover" }}
-        />
         <button type="button" onClick={handleNext}>
           Next
         </button>
