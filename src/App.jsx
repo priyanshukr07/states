@@ -1,18 +1,11 @@
 import React, { useState } from 'react'
+import Carousel from './Carousel'
 
 function App() {
-  const [count, setCount] = useState(0);
-  const handleIncrement = () => {
-    setCount(count + 1)
-  }
-  const handleDecrement = () => {
-    setCount(count - 1)
-  }
+
   return (
     <div>
-      <h1>{count}</h1>
-      <button onClick={handleIncrement}>Increment</button>
-      <button onClick={handleDecrement}>Decrement</button>
+      <Carousel />
     </div>
   )
 }
