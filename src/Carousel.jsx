@@ -1,65 +1,47 @@
-import React, { useState } from "react";
+import React, { useState } from 'react'
 
 const Carousel = () => {
-  const [index, setIndex] = useState(0);
+  const [index,setIndex] = useState(0)
+  const images = ["https://hips.hearstapps.com/mtg-prod/65cda2378e5c0b0008ccf12b/2019-bmw-m2-competition-front-three-quarter-in-motion-19.jpg?w=768&width=768&q=75&format=webp",
+    "https://img.autocarpro.in/autocarpro/2dfb6b1b-84db-4a4c-a94d-93e2865b4795_BMW-i5-LWB.png","https://static0.carbuzzimages.com/wordpress/wp-content/uploads/2024/11/bmw-m3-1987-1280-592aae2c31481afc6966f75534e296a4c9.jpg?q=49&fit=contain&w=750&h=422&dpr=2"
+  ]
 
-  const images = [
-    {
-      src: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
-      alt: "Mountain valley at sunrise",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80",
-      alt: "Starry night sky over snowy peaks",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80",
-      alt: "Misty forest hills in the morning",
-    },
-  ];
-
-  const handlePrev = () => {
-    setIndex((prevIndex) =>
-      prevIndex === 0 ? images.length - 1 : prevIndex - 1
-    );
-  };
-
-  const handleNext = () => {
-    setIndex((prevIndex) =>
-      prevIndex === images.length - 1 ? 0 : prevIndex + 1
-    );
-  };
-
-  if (images.length === 0) {
-    return <p>No images to display.</p>;
+  const handleIncrement = ()=>{
+    if(index >= images.length - 1){
+      setIndex(0)
+    }
+    else{
+      setIndex(index + 1)
+    }
   }
-
+  const handleDecrement = ()=>{
+    if(index <= 0){
+      setIndex(images.length - 1)
+    }
+    else{
+      setIndex(index - 1)
+    }
+  }
   return (
-    <div>
-      <h1>Carousel</h1>
-      <div className="container">
-        <div
-          className="images"
-          style={{ transform: `translateX(-${index * 100}%)` }}
-        >
-          {images.map((image, idx) => (
-            <img key={idx} src={image.src} alt={image.alt} />
-          ))}
-        </div>
+    <>
+    <div className="container">
+      <div className="images" style={{
+        transform:`translateX(-${index}00%)`
+      }}>
+        {images.map((image)=>{
+          return <img src={image} alt="" />
+        })}
       </div>
-      <div>
-        <button type="button" onClick={handlePrev}>
-          Prev
-        </button>
-        <button type="button" onClick={handleNext}>
-          Next
-        </button>
+      <div className="buttons">
+        {images.map((image,ind)=>{
+          return <button onClick={()=>{
+            setIndex(ind)
+          }}></button>
+        })}
       </div>
-      <p>
-        Slide {index + 1} of {images.length}
-      </p>
     </div>
-  );
-};
+    </>
+  )
+}
 
-export default Carousel;
+export default Carousel
